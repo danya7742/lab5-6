@@ -1,0 +1,162 @@
+/* фігма */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #1F1F21;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+/*  хедер  */
+.header {
+    display: flex;
+    justify-content: space-between; /* Лого зліва, меню справа */
+    align-items: center; 
+    padding: 20px 40px;
+    background-color: #1F1F21;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.burger {
+    display: none;
+    font-size: 30px; 
+    cursor: pointer;
+}
+
+/* інтро*/
+.hero {
+    display: flex;
+    align-items: center;
+    max-width: 1000px; 
+    margin: 0 auto; 
+    padding: 50px 20px;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1; 
+}
+
+.hero-content h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: #A0A0A0; 
+    margin-bottom: 30px;
+}
+
+/*заглушка*/
+.btn {
+    display: inline-block;
+    background-color: #2A2A2C;
+    color: #FFFFFF;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1px solid #FFFFFF;
+}
+
+.hero-image {
+    flex: 1; 
+}
+
+.hero-image img {
+    width: 100%;
+    border-radius: 10px; 
+}
+
+/*каталог*/
+.portfolio {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1000px; 
+    margin: 0 auto;
+    text-align: left;
+}
+
+.portfolio-card {
+    background-color: #2A2A2C;
+    border-radius: 10px;
+    padding-bottom: 20px;
+}
+
+.card-img {
+    width: 100%;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.card-title {
+    font-size: 20px;
+    margin-top: 15px;
+    padding-left: 20px;
+}
+
+/*адаптив*/
+@media (max-width: 768px) {
+    /*бургер видно*/
+    .burger {
+        display: block;
+    }
+
+    /*випадаючий бургер*/
+    .nav-list {
+        display: none; 
+        flex-direction: column;
+        background-color: #2A2A2C;
+        position: absolute;
+        top: 70px;
+        right: 40px;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    /* js */
+    .nav-list.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-image {
+        order: -1; 
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
