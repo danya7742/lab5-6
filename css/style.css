@@ -1,4 +1,4 @@
-/* фігма */
+/* базові стилі */
 body {
     font-family: 'Poppins', sans-serif;
     background-color: #1F1F21;
@@ -6,10 +6,10 @@ body {
     margin: 0;
 }
 
-/*  хедер  */
+/* хедер */
 .header {
     display: flex;
-    justify-content: space-between; /* Лого зліва, меню справа */
+    justify-content: space-between;
     align-items: center; 
     padding: 20px 40px;
     background-color: #1F1F21;
@@ -40,7 +40,7 @@ body {
     cursor: pointer;
 }
 
-/* інтро*/
+/* інтро */
 .hero {
     display: flex;
     align-items: center;
@@ -64,14 +64,14 @@ body {
     margin-bottom: 30px;
 }
 
-/*заглушка*/
+/* кнопки */
 .btn {
     display: inline-block;
     background-color: #2A2A2C;
     color: #FFFFFF;
     padding: 10px 20px;
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 0;
     border: 1px solid #FFFFFF;
 }
 
@@ -81,10 +81,10 @@ body {
 
 .hero-image img {
     width: 100%;
-    border-radius: 10px; 
+    border-radius: 0; 
 }
 
-/*каталог*/
+/* каталог */
 .portfolio {
     padding: 50px 20px;
     text-align: center;
@@ -93,6 +93,7 @@ body {
 .title {
     font-size: 32px;
     margin-bottom: 40px;
+    text-align: center;
 }
 
 .portfolio-grid {
@@ -106,14 +107,13 @@ body {
 
 .portfolio-card {
     background-color: #2A2A2C;
-    border-radius: 10px;
+    border-radius: 0;
     padding-bottom: 20px;
 }
 
 .card-img {
     width: 100%;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
+    border-radius: 0;
 }
 
 .card-title {
@@ -122,27 +122,138 @@ body {
     padding-left: 20px;
 }
 
-/*адаптив*/
+/* форма підписки */
+.form-section {
+    padding: 50px 20px;
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+}
+
+.main-form {
+    background-color: #2A2A2C;
+    width: 100%;
+    max-width: 800px;
+    padding: 40px;
+    border-radius: 0;
+}
+
+.main-form label,
+.main-form input, 
+.main-form textarea {
+    display: block;
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+.main-form input, 
+.main-form textarea {
+    background-color: #1F1F21;
+    border: 1px solid #555;
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    border-radius: 0;
+    color: #FFFFFF;
+}
+
+.main-form textarea {
+    resize: none;
+    height: 100px;
+}
+
+.main-form input:focus,
+.main-form textarea:focus {
+    outline: none;
+    border-color: #FFFFFF;
+}
+
+/* помилка валідації */
+.main-form input.error,
+.main-form textarea.error {
+    border-color: #FF4D4D;
+}
+
+.double-input {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.submit-btn {
+    display: inline-block;
+    background-color: #FFFFFF;
+    color: #1F1F21;
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+.submit-btn:hover {
+    background-color: #A0A0A0;
+}
+
+/* футер */
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px;
+    background-color: #000000;
+    border-radius: 0;
+}
+
+.footer_menu {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer_menu a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.footer_copyright {
+    color: #A0A0A0;
+}
+
+/* адаптив */
 @media (max-width: 768px) {
-    /*бургер видно*/
+    .header {
+        padding: 20px;
+    }
+
+    /* бургер видно */
     .burger {
         display: block;
     }
 
-    /*випадаючий бургер*/
+    /* випадаючий бургер */
     .nav-list {
         display: none; 
         flex-direction: column;
         background-color: #2A2A2C;
         position: absolute;
         top: 70px;
-        right: 40px;
+        right: 20px;
+        left: 20px;
         padding: 20px;
-        border-radius: 10px;
+        border-radius: 0;
         text-align: center;
+        z-index: 10;
     }
 
-    /* js */
+    /* js активний стан */
     .nav-list.active {
         display: flex;
     }
@@ -158,5 +269,16 @@ body {
 
     .portfolio-grid {
         grid-template-columns: 1fr;
+    }
+
+    .double-input {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
     }
 }
